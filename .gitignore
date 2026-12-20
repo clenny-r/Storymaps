@@ -85,3 +85,9 @@ build/
 
 # Evidence videos live on Cloudflare R2 (media.twcministries.net/evidence/) since 2026-11-09; local copies are a backup only
 /Evidence/videos/
+
+# ============================================
+# Private family pages: keep on this laptop only, never publish
+# ============================================
+Decisions/*/
+Pages/Personal Helpful apps - crowe/
