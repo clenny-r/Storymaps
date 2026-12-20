@@ -1,0 +1,65 @@
+/* TWC light theme for the inner pages (About, Connect, Charities, Events, Live, Ministries).
+   Loaded after each page's own styles. Matches the home page: white, deep blue, purple, crimson.
+   To undo on a page, remove its <link> to this file. */
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Public+Sans:wght@400;600;700&display=swap");
+:root{
+  --font-display:"Newsreader",Georgia,serif;
+  --font-body:"Public Sans",system-ui,sans-serif;
+  --clr-off-white:#ffffff;
+  --clr-light:#f4f6fb;
+  --clr-text:#1a1d3a;
+  --clr-muted:#545a7a;
+  --lt-band:#f4f6fb;
+  --lt-line:#e3e6f0;
+  --lt-ink:#1a1d3a;
+  --lt-soft:#545a7a;
+  --lt-brand:#1e2a6e;
+}
+body{background:#fff;color:var(--lt-ink)}
+
+/* Top bar and phone drawer: white with dark text */
+#topbar.transparent,#topbar.solid{background:rgba(255,255,255,.97)!important;box-shadow:0 1px 0 var(--lt-line),0 6px 18px rgba(20,20,60,.06)!important}
+.nav-link,.logo-sub{color:var(--lt-ink)!important}
+.nav-link:hover{color:#6b3db5!important}
+.hamburger span{background:var(--lt-brand)!important}
+#drawer{background:#fff!important;border-top:1px solid var(--lt-line)!important;box-shadow:0 14px 30px rgba(20,20,60,.12)}
+.drawer-link{color:var(--lt-ink)!important;border-color:var(--lt-line)!important}
+
+/* Hero: bright, photo softly visible, dark headline */
+.hero-overlay{background:linear-gradient(180deg,rgba(255,255,255,.86) 0%,rgba(244,246,251,.93) 100%)!important}
+.hero-h1{color:var(--lt-brand)!important;text-transform:none!important;letter-spacing:0!important}
+.hero-eyebrow{color:#6b3db5!important}
+.hero-sub{color:var(--lt-soft)!important}
+.hbtn-outline{color:var(--lt-brand)!important;border-color:var(--lt-brand)!important}
+.hbtn-outline:hover{background:var(--lt-brand)!important;color:#fff!important}
+
+/* Sections that were dark: now a light band with dark text */
+#sabbath-strip,#mv-strip,#teachings,#spiritual,#location,#slider-section,#disaster,#donate-cta,#newsletter,#notice,#intro-strip,#get-involved{background:var(--lt-band)!important;color:var(--lt-ink)!important}
+#teachings::before,#get-involved::before{opacity:.06!important;color:var(--lt-brand)!important}
+:is(#sabbath-strip,#mv-strip,#teachings,#spiritual,#location,#disaster,#donate-cta,#newsletter,#notice,#intro-strip,#get-involved) :is(h1,h2,h3,h4,.section-h2,.mv-title,.n-name,.bank-value,.disaster-bank h4){color:var(--lt-brand)!important}
+:is(#sabbath-strip,#mv-strip,#teachings,#spiritual,#location,#disaster,#donate-cta,#newsletter,#notice,#intro-strip,#get-involved) :is(p,li,.section-body,.mv-body,.strip-item,.loc-row,.need-item,.bank-label,.dc-row,.n-time,.pastor-msg,.disaster-credit,.caption-text){color:var(--lt-soft)!important}
+:is(#sabbath-strip,#mv-strip,#teachings,#spiritual,#location,#disaster,#donate-cta,#newsletter,#notice,#intro-strip,#get-involved) :is(.eyebrow){color:#6b3db5!important}
+:is(#sabbath-strip,#mv-strip,#teachings,#spiritual,#location,#disaster,#donate-cta,#newsletter,#notice,#intro-strip,#get-involved) a:not([class*="btn"]){color:var(--lt-brand)!important}
+.scripture-pull p,.intro-scripture p{color:var(--lt-ink)!important}
+.teachings-panel,.outreach-panel{background:#fff!important;border:1px solid var(--lt-line)!important}
+.teachings-panel p,.outreach-panel h3,.outreach-panel .announce,.event-detail,.event-detail strong{color:var(--lt-ink)!important}
+.map-btn,.btn-outline-light{color:var(--lt-brand)!important;border-color:var(--lt-brand)!important}
+.map-btn:hover,.btn-outline-light:hover{background:var(--lt-brand)!important;color:#fff!important}
+.nl-input{background:#fff!important;color:var(--lt-ink)!important;border-color:var(--lt-line)!important}
+.nl-input::placeholder{color:#8a8fa8!important}
+/* Photo slider keeps its picture; caption on a white chip */
+.slide-overlay{background:linear-gradient(0deg,rgba(255,255,255,.92) 0%,rgba(255,255,255,0) 55%)!important}
+.event-thumb,.blog-thumb{background-color:var(--lt-band)!important}
+
+/* Footer: light band */
+footer{background:var(--lt-band)!important;color:var(--lt-soft)!important;border-top:1px solid var(--lt-line)}
+footer :is(h3,h4,h5,.footer-col h4,.f-name){color:var(--lt-brand)!important}
+.f-sub,.f-tagline,.f-copy,.footer-col ul li,.footer-col li a{color:var(--lt-soft)!important}
+.footer-col ul li a:hover,.footer-col li a:hover{color:#6b3db5!important}
+footer a{color:var(--lt-soft)}
+footer [class*="social"] a,footer .socials a{border-color:var(--lt-line)!important;color:var(--lt-brand)!important}
+.banner-x{color:rgba(255,255,255,.85)!important}
+
+/* Emphasised words inside the old dark sections (times, names) */
+:is(#sabbath-strip,#mv-strip,#teachings,#spiritual,#location,#disaster,#donate-cta,#newsletter,#notice,#intro-strip,#get-involved) :is(strong,b,em,span,time):not([class*="btn"]):not([class*="badge"]){color:var(--lt-brand)!important}
+#sabbath-strip a{color:#c0213c!important}
