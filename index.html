@@ -55,15 +55,10 @@ img{display:block;max-width:100%}
 #bfly .wL{right:50%;transform-origin:100% 50%}
 #bfly .wL svg{transform:scaleX(-1)}
 #bfly .body{position:absolute;left:50%;top:0;width:20px;height:100%;margin-left:-10px;overflow:visible}
-.bctl{position:fixed;right:12px;bottom:12px;z-index:51;display:flex;gap:4px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:0 6px 18px rgba(20,20,60,.12);font:600 13px var(--bfont)}
-.bctl span{padding:0 6px 0 8px;align-self:center;color:var(--soft)}
-.bctl button{font:inherit;border:0;border-radius:999px;padding:8px 12px;min-height:40px;background:transparent;color:var(--ink);cursor:pointer}
-.bctl button[aria-pressed=true]{background:var(--brand);color:#fff}
-.bctl button:focus-visible{outline:3px solid var(--purple)}
-@media(max-width:520px){.bctl span{display:none}}
-@media(max-width:700px){#bfly{width:80px;height:65px}.bctl{font-size:12px}.bctl button{padding:6px 9px;min-height:36px}}
+@media(max-width:520px){}
+@media(max-width:700px){#bfly{width:80px;height:65px}}
 </style>
-<div id="bfly" role="button" tabindex="0" aria-label="The TWC butterfly. Drag it anywhere, or use the butterfly buttons at the bottom to choose what it does.">
+<div id="bfly" role="button" tabindex="0" aria-label="The TWC butterfly. It follows you around the page; you can also drag it.">
 <div class="bw" id="bw">
 <div class="bwg wL" id="wL"><svg viewBox="0 0 60 100"><use href="#bwing"/></svg></div>
 <div class="bwg wR" id="wR"><svg viewBox="0 0 60 100"><use href="#bwing"/></svg></div>
@@ -89,11 +84,6 @@ img{display:block;max-width:100%}
 <path d="M1 58 C14 60 28 66 40 70 M1 62 C12 68 22 78 31 89 M1 66 C8 74 14 84 20 90" stroke="#15131f" stroke-width=".9" fill="none" opacity=".85"/>
 <g fill="#fff"><circle cx="54" cy="8" r="1.3"/><circle cx="55.5" cy="15" r="1.2"/><circle cx="54" cy="22" r="1.2"/><circle cx="51" cy="29" r="1.1"/><circle cx="46" cy="5" r="1.2"/><circle cx="38" cy="5.5" r="1.1"/><circle cx="44" cy="80" r="1.1"/><circle cx="40" cy="87" r="1.1"/><circle cx="33" cy="92" r="1.1"/><circle cx="25" cy="93" r="1"/><circle cx="46" cy="72" r="1"/><circle cx="48.5" cy="10.5" r=".8"/><circle cx="50.5" cy="17" r=".8"/></g>
 </g></defs></svg>
-<div class="bctl" role="group" aria-label="What the butterfly does"><span>Butterfly</span>
-<button type="button" data-m="perch" aria-pressed="true">Visits headings</button>
-<button type="button" data-m="follow" aria-pressed="false">Follows me</button>
-<button type="button" data-m="stay" aria-pressed="false">Stays put</button>
-</div>
 
 <style>
 .bar{background:var(--band);color:var(--brand);font-size:14px;text-align:center;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:600}
@@ -105,13 +95,16 @@ img{display:block;max-width:100%}
 .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font-weight:600;font-size:15px}
 .nav li a{text-decoration:none;color:var(--ink)}
 .nav li a.on{color:var(--purple);text-decoration:underline;text-underline-offset:6px}
-@media(max-width:760px){.nav ul{display:none}}
+.menu{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:2px solid var(--brand);border-radius:10px;background:var(--bg);color:var(--brand);font:700 15px var(--bfont);cursor:pointer}
+.menu:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.menu i{display:block;width:18px;height:2px;background:currentColor;box-shadow:0 6px 0 currentColor,0 -6px 0 currentColor}
+@media(max-width:760px){.nav{position:relative}.nav ul{display:none;position:absolute;left:12px;right:12px;top:100%;z-index:40;flex-direction:column;gap:0;background:var(--bg);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 30px rgba(20,20,60,.14);padding:6px}.nav ul.open{display:flex}.nav li a{display:block;padding:13px 14px;border-radius:10px;font-size:17px}.nav li a:hover{background:var(--band)}.menu{display:inline-flex}.navr{display:flex;gap:8px;align-items:center}}
 </style>
 <div class="bar" id="bar"><span class="dot" aria-hidden="true"></span><span id="barText">Sabbath worship every Saturday at 10:00 AM, Jamaica time.</span></div>
 <div class="w nav">
 <img src="/Pages/church_photos/Image1-transparent.gif" alt="TWC Transformational Worship Centre">
-<ul><li><a class="on" href="/">Home</a></li><li><a href="/Pages/About/">About</a></li><li><a href="/Pages/Connect/">Connect</a></li><li><a href="/Pages/Charities/">Charities</a></li><li><a href="/Pages/Events/">Events</a></li><li><a href="/Pages/Live/">Watch live</a></li></ul>
-<a class="btn give" href="https://spurropen.com/twcministries">Give</a>
+<ul id="navlist"><li><a class="on" href="/">Home</a></li><li><a href="/Pages/About/">About</a></li><li><a href="/Pages/Connect/">Connect</a></li><li><a href="/Pages/Charities/">Charities</a></li><li><a href="/Pages/Events/">Events</a></li><li><a href="/Pages/Live/">Watch live</a></li></ul>
+<div class="navr"><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="navlist"><i aria-hidden="true"></i>Menu</button><a class="btn give" href="https://spurropen.com/twcministries">Give</a></div>
 </div>
 
 <style>
@@ -344,6 +337,7 @@ img{display:block;max-width:100%}
 {
 const $=id=>document.getElementById(id), NS="http://www.w3.org/2000/svg";
 const site=$("site");
+{const mb=$("menuBtn"),nl=$("navlist");if(mb){mb.addEventListener("click",()=>{const o=nl.classList.toggle("open");mb.setAttribute("aria-expanded",o)});document.addEventListener("click",e=>{if(!e.target.closest(".nav")){nl.classList.remove("open");mb.setAttribute("aria-expanded","false")}})}}
 
 /* Jamaica is UTC-5 all year (no daylight saving). */
 const JM=-5*3600e3;
@@ -408,19 +402,18 @@ s.textContent="Your email app should open with the message ready. Press Send the
 {const bf=$("bfly"),wL=$("wL"),wR=$("wR"),bw=$("bw"),reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const key=document.querySelector("#verseText .key");if(key)key.setAttribute("data-perch","");
 const perches=[...document.querySelectorAll("[data-perch]")];
-let mode="perch",cur=perches[0],ptr=null,drag=null,stay=null,lastT=performance.now(),phase=0,head=0,rest=0;
+let mode="follow",cur=perches[0],ptr=null,drag=null,stay=null,lastT=performance.now(),phase=0,head=0,rest=0;
 const pos={x:innerWidth*.6,y:innerHeight*.2},vel={x:0,y:0};
-function setMode(m){mode=m;document.querySelectorAll(".bctl button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));if(m==="stay"&&!stay)stay={x:pos.x,y:pos.y+scrollY}}
-document.querySelectorAll(".bctl button").forEach(b=>b.addEventListener("click",()=>{if(b.dataset.m==="stay")stay={x:pos.x,y:pos.y+scrollY};setMode(b.dataset.m)}));
+function setMode(m){mode=m}
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];if(v)cur=v.target},{rootMargin:"-30% 0px -40% 0px"});perches.forEach(p=>io.observe(p))}
-addEventListener("pointermove",e=>{ptr={x:e.clientX,y:e.clientY};if(drag){pos.x=e.clientX-drag.dx;pos.y=e.clientY-drag.dy;vel.x=e.movementX||0;vel.y=e.movementY||0;drag.moved+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0)}},{passive:true});
-addEventListener("pointerdown",e=>{if(!bf.contains(e.target))ptr={x:e.clientX,y:e.clientY}},{passive:true});
+addEventListener("pointermove",e=>{if(e.pointerType!=="touch"||drag)ptr={x:e.clientX,y:e.clientY,touch:e.pointerType==="touch"};if(drag){pos.x=e.clientX-drag.dx;pos.y=e.clientY-drag.dy;vel.x=e.movementX||0;vel.y=e.movementY||0;drag.moved+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0)}},{passive:true});
+addEventListener("pointerdown",e=>{if(!bf.contains(e.target))ptr={x:e.clientX,y:e.clientY,touch:e.pointerType==="touch"}},{passive:true});
 bf.addEventListener("pointerdown",e=>{e.preventDefault();bf.setPointerCapture(e.pointerId);drag={dx:e.clientX-pos.x,dy:e.clientY-pos.y,moved:0}});
-bf.addEventListener("pointerup",e=>{if(!drag)return;const tap=drag.moved<6;drag=null;if(tap){stay={x:40+Math.random()*(innerWidth-180),y:scrollY+60+Math.random()*(innerHeight-200)}}else{stay={x:pos.x,y:pos.y+scrollY}}setMode("stay")});
-bf.addEventListener("keydown",e=>{const s=40,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!d)return;e.preventDefault();if(!stay)stay={x:pos.x,y:pos.y+scrollY};stay.x+=d[0];stay.y+=d[1];setMode("stay")});
+bf.addEventListener("pointerup",e=>{if(!drag)return;const tap=drag.moved<6;drag=null;ptr=tap?{x:80+Math.random()*(innerWidth-200),y:120+Math.random()*(innerHeight-260)}:{x:pos.x+(innerWidth<700?80:118),y:pos.y+(innerWidth<700?58:70)}});
+bf.addEventListener("keydown",e=>{const s=40,d={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!d)return;e.preventDefault();const b=ptr||{x:pos.x+118,y:pos.y+70};ptr={x:b.x+d[0],y:b.y+d[1]}});
 function target(){
   const small=innerWidth<700;
-  if(mode==="follow"&&ptr)return small?{x:ptr.x-80,y:ptr.y-58}:{x:ptr.x-118,y:ptr.y-70};
+  if(mode==="follow"&&ptr)return ptr.touch?{x:ptr.x-40,y:Math.max(10,ptr.y-150)}:small?{x:ptr.x-80,y:ptr.y-58}:{x:ptr.x-118,y:ptr.y-70};
   if(mode==="stay"&&stay)return {x:stay.x,y:stay.y-scrollY};
   const r=(cur||perches[0]).getBoundingClientRect();return small?{x:Math.min(r.left+150,innerWidth-95),y:r.top-62}:{x:Math.min(r.left+Math.min(r.width,440)-30,innerWidth-130),y:r.top-94};
 }
@@ -440,7 +433,7 @@ function frame(t){
   const amp=moving?72:(freq?38:8),a=(Math.sin(phase)*.5+.5)*amp+4;
   wR.style.transform=`rotateY(${-a}deg)`;wL.style.transform=`rotateY(${a}deg)`;
   const bob=moving?Math.sin(phase)*3:Math.sin(t/900)*2;
-  bf.style.transform=`translate(${pos.x}px,${pos.y+bob}px)`;
+  bf.style.transform=`translate(${pos.x}px,${pos.y+bob}px)`;bf.style.pointerEvents=(moving&&!drag)?"none":"auto";
   bw.style.transform=`rotateX(28deg) rotate(${head}deg)`;
   if(!reduce)requestAnimationFrame(frame);
 }
